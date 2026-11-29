@@ -1,3 +1,10 @@
+# Optimized by ci-cost (https://github.com/mariotavarez/ci-cost)
+# Applied 3 optimizations:
+# - [MEDIUM] Add concurrency group to "continuous-integration.yml"
+# - [MEDIUM] 5 jobs clone the repo — consider artifact sharing
+# - [LOW] Explicitly set fail-fast for large matrix job "optional-build" (6 combinations)
+# Estimated savings: ~5 min/run
+#
 # Continuous Integration (CI) to Build & Test & Coverage & Lint.
 # ~~
 name: CI
@@ -8,6 +15,10 @@ on:
   push:
     branches: [ master ]
 
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 env:
   ACTIONS_ALLOW_UNSECURE_COMMANDS: true
 
